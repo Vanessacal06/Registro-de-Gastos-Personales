@@ -1,0 +1,222 @@
+/* ─────────────────────────────────────────────
+   estilos.css — Registro de Gastos Personales
+───────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #0f1117;
+  --surface: #181c27;
+  --card:    #1e2333;
+  --border:  #2a2f42;
+  --accent:  #4f8ef7;
+  --accent2: #34d9a4;
+  --danger:  #e55b5b; /* Rojo para gastos/negativo */
+  --text:    #e8ecf4;
+  --muted:   #6b7494;
+  --radius:  10px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+main { max-width: 800px; margin: 0 auto; } /* Aumenté un poco el ancho máximo */
+
+/* ── HEADER ── */
+header { margin-bottom: 2rem; }
+header h1 {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+header p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+/* ── NUEVO: SECCIÓN CONFIG (Ingreso) ── */
+section.config {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  padding: 10px 15px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+section.config label {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+  white-space: nowrap;
+}
+section.config input {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 6px;
+  width: 150px;
+  font-family: 'DM Mono', monospace;
+  text-align: right;
+}
+
+/* ── MÉTRICAS ── */
+.metrics { 
+  display: grid; 
+  /* Cambiado a 5 columnas para caber las nuevas métricas */
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); 
+  gap: 12px; 
+  margin-bottom: 1.5rem; 
+}
+.metrics article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.metric-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.metric-value { font-family: 'DM Mono', monospace; font-size: 1.2rem; font-weight: 500; }
+.metric-value.green { color: var(--accent2); }
+.metric-value.blue  { color: var(--accent); }
+.metric-value.red   { color: var(--danger); } /* Nuevo estilo para saldo negativo */
+
+/* ── FORMULARIO ── */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.form-card h2 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+
+fieldset.form-fields {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 10px;
+  margin-bottom: 10px;
+  border: none;
+  padding: 0;
+}
+fieldset.form-fields p { display: flex; flex-direction: column; gap: 5px; }
+fieldset.form-fields p label { font-size: 12px; color: var(--muted); }
+
+input, select {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus { border-color: var(--accent); }
+select option { background: var(--card); }
+
+.btn-add {
+  width: 100%;
+  padding: 10px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.2s;
+}
+.btn-add:hover { opacity: 0.85; }
+
+/* ── FILTROS ── */
+nav.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
+.chip {
+  padding: 5px 13px;
+  border-radius: 99px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.chip.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+/* ── LISTA DE GASTOS ── */
+ul#lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 2rem;
+  list-style: none;
+  padding: 0;
+}
+ul#lista li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; } }
+
+.cat-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.gasto-desc  { flex: 1; font-size: 14px; }
+.gasto-fecha { font-size: 11px; color: var(--muted); }
+.gasto-monto { font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500; }
+
+.btn-del {
+  background: none; border: none; cursor: pointer;
+  color: var(--muted); font-size: 16px; padding: 2px 4px;
+  transition: color 0.15s;
+}
+.btn-del:hover { color: var(--danger); }
+.empty { text-align: center; padding: 2.5rem; color: var(--muted); font-size: 14px; flex: 1; }
+
+/* ── DISTRIBUCIÓN ── */
+.section-title { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+ul.breakdown { display: flex; flex-direction: column; gap: 10px; list-style: none; padding: 0; }
+ul.breakdown li { display: flex; flex-direction: column; gap: 4px; }
+.cat-row-label { display: flex; justify-content: space-between; font-size: 13px; }
+
+meter.barra {
+  width: 100%;
+  height: 6px;
+  border: none;
+  border-radius: 3px;
+  background: var(--border);
+}
+meter.barra::-webkit-meter-bar           { background: var(--border); border: none; border-radius: 3px; }
+meter.barra::-webkit-meter-optimum-value { border-radius: 3px; transition: width 0.5s ease; }
+meter.barra::-moz-meter-bar              { border-radius: 3px; transition: width 0.5s ease; }
+
+#loading { text-align: center; padding: 2rem; color: var(--muted); font-size: 13px; }
+
+/* RESPONSIVE para métricas */
+@media (max-width: 600px) {
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  section.config { flex-direction: column; align-items: stretch; }
+  section.config input { width: 100%; text-align: left; }
+}

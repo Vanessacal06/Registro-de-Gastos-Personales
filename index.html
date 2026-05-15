@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Tomas_Maldonado/Mallis_Hernandez/Vanesa_Calderon" />
+  <title>Registro de Gastos Personales</title>
+ 
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+ 
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="./estilos.css" />
+</head>
+<body>
+ 
+<main>
+ 
+  <header>
+    <h1>Gastos Personales</h1>
+    <p>Control de presupuesto y ahorro</p>
+  </header>
+ 
+  <!-- NUEVA SECCIÓN: Configuración de Ingreso -->
+  <section class="config">
+    <label for="inp-sueldo">Ingreso Mensual ($):</label>
+    <input type="number" id="inp-sueldo" placeholder="0" min="0" oninput="actualizarSueldo()" />
+  </section>
+ 
+  <!-- SECCIÓN DE MÉTRICAS (Actualizada con 5 columnas en lugar de 3) -->
+  <section class="metrics" aria-label="Resumen financiero">
+    <!-- Métrica 1: Ingreso -->
+    <article>
+      <p class="metric-label">Ingreso</p>
+      <p class="metric-value blue" id="met-sueldo">$0</p>
+    </article>
+    <!-- Métrica 2: Total Gastos -->
+    <article>
+      <p class="metric-label">Gastado</p>
+      <p class="metric-value" id="met-total">$0</p>
+    </article>
+    <!-- Métrica 3: Ahorro (Lo que queda) -->
+    <article>
+      <p class="metric-label">Ahorro</p>
+      <p class="metric-value green" id="met-ahorro">$0</p>
+    </article>
+    <!-- Métrica 4: Registros -->
+    <article>
+      <p class="metric-label">Registros</p>
+      <p class="metric-value" id="met-count">0</p>
+    </article>
+    <!-- Métrica 5: Categorías -->
+    <article>
+      <p class="metric-label">Categorías</p>
+      <p class="metric-value" id="met-cats">0</p>
+    </article>
+  </section>
+ 
+  <!-- Formulario -->
+  <section class="form-card">
+    <h2>Nuevo gasto</h2>
+    <form onsubmit="event.preventDefault(); agregarGasto();">
+      <fieldset class="form-fields">
+        <p>
+          <label for="inp-desc">Descripción</label>
+          <input type="text" id="inp-desc" placeholder="Ej: Almuerzo" />
+        </p>
+        <p>
+          <label for="inp-monto">Monto ($)</label>
+          <input type="number" id="inp-monto" placeholder="0" min="0" step="1" />
+        </p>
+        <p>
+          <label for="inp-cat">Categoría</label>
+          <select id="inp-cat">
+            <option value="Alimentación">Alimentación</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Entretenimiento">Entretenimiento</option>
+            <option value="Salud">Salud</option>
+            <option value="Educación">Educación</option>
+            <option value="Hogar">Hogar</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </p>
+      </fieldset>
+      <button type="submit" class="btn-add">+ Agregar gasto</button>
+    </form>
+  </section>
+ 
+  <nav class="filters" id="filtros" aria-label="Filtrar por categoría"></nav>
+  <p id="loading">Cargando datos...</p>
+  <ul id="lista"></ul>
+ 
+  <section aria-label="Distribución por categoría">
+    <h2 class="section-title">Distribución por categoría</h2>
+    <ul class="breakdown" id="breakdown"></ul>
+  </section>
+ 
+</main>
+ 
+<script src="./app.js"></script>
+</body>
+</html>
